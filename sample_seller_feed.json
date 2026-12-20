@@ -1,0 +1,12 @@
+{
+  "store_id": 1,
+  "offers": [
+    {
+      "product_id": 10,
+      "price_toman": 1250000,
+      "shipping_toman": 50000,
+      "in_stock": true,
+      "product_url": "https://shop.example/products/10"
+    }
+  ]
+}
