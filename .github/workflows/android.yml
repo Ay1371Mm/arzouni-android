@@ -15,17 +15,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Prepare project from uploaded ZIP when needed
-        shell: bash
-        run: |
-          if [ ! -f settings.gradle.kts ] && [ -f arzouni_android_starter.zip ]; then
-            mkdir -p /tmp/arzouni-source
-            unzip -q arzouni_android_starter.zip -d /tmp/arzouni-source
-            cp -a /tmp/arzouni-source/arzouni_android/. .
-          fi
-          test -f settings.gradle.kts
-          test -f app/build.gradle.kts
-
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
@@ -34,6 +23,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 35
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
